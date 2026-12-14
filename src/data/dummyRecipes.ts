@@ -16,8 +16,8 @@ export const DUMMY_RECIPES = [
   {
     id: "r2",
     title: "cake",
-    ingredients: [1, 2, 3, 4],
-    instructions: ["a", "b", "c"],
+    ingredients: ["1 cup all-purpose flour", "1 teaspoon baking powder", "1/2 teaspoon salt"],
+    instructions: ["Preheat the oven to 350 degrees", "Mix dry ingredients in a separate bowl", "Combine wet and dry ingredients"],
   },
 ];
 

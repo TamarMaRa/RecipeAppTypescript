@@ -4,7 +4,6 @@ import "./RecipeInfo.css";
 
 interface RecipeInfoProps {
   initialValues?: string[];
-  title: string;
   placeholder: string;
   onChange: (values: string[]) => void;
 } 

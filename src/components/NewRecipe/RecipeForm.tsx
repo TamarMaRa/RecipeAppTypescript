@@ -90,13 +90,11 @@ const RecipeForm = () => {
         <div className="recipe-info-container">
           <RecipeInfo
             key={`Ingredient-${formKey}`}
-            title="Ingredients"
             placeholder="Ingredient"
             onChange={setIngredients}
           />
           <RecipeInfo
             key={`Instruction-${formKey}`}
-            title="Instructions"
             placeholder="Step"
             onChange={setInstructions}
           />

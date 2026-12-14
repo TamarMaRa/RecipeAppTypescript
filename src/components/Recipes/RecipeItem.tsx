@@ -1,12 +1,13 @@
+import { RecipeContext } from "../../store/recipeProvider";
 import { useContext, useState } from "react";
-import RecipeContext from "../../store/recipe-Context";
 import RecipeEdit from "./RecipeEdit";
 import Card from "../UI/Card";
 import ConfirmMessage from "../UI/ConfirmMessage";
 import Button from "../UI/Button";
+import Recipe from "../../models/recipe";
 import "./RecipeItem.css";
 
-const RecipeItem = (props) => {
+const RecipeItem = (props: Recipe ) => {
   const { deleteRecipe } = useContext(RecipeContext);
 
   const [isEditing, setIsEditing] = useState(false);

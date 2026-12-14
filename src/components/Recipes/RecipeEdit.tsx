@@ -1,18 +1,23 @@
+import { RecipeContext } from "../../store/recipeProvider";
 import { useContext, useState, useMemo } from "react";
-import RecipeContext from "../../store/recipe-Context";
 import RecipeImage from "../NewRecipe/RecipeImage";
 import RecipeInfo from "../NewRecipe/RecipeInfo";
 import Card from "../UI/Card";
 import Button from "../UI/Button";
 import ConfirmMessage from "../UI/ConfirmMessage";
 import ErrorMessage from "../UI/ErrorMessage";
+import Recipe from "../../models/recipe";
 import "./RecipeEdit.css";
 
-const RecipeEdit = (props) => {
+interface RecipeEditProps extends Recipe {
+  finishEditing: () => void;
+} 
+
+const RecipeEdit:React.FC<RecipeEditProps> = (props) => {
   const { editRecipe } = useContext(RecipeContext);
 
   const [confirmEdit, setConfirmEdit] = useState(false);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<{ title: string; message: string } | null>(null);
 
   const [title, setTitle] = useState(props.title);
   const [ingredients, setIngredients] = useState(props.ingredients);
@@ -65,7 +70,7 @@ const RecipeEdit = (props) => {
     props.finishEditing();
   };
 
-  const titleChangeHandler = (event) => {
+  const titleChangeHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
     setTitle(event.target.value);
   };
 
@@ -115,7 +120,7 @@ const RecipeEdit = (props) => {
             <input
               placeholder="Add recipe title"
               className="edit-recipe-title"
-              maxLength="25"
+              maxLength={25}
               value={title}
               onChange={titleChangeHandler}
             />

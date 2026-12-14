@@ -1,7 +1,7 @@
+import { RecipeContext } from "../../store/recipeProvider";
 import { useContext } from "react";
 import RecipeItem from "./RecipeItem";
 import "./RecipesList.css";
-import RecipeContext from "../../store/recipe-Context";
 
 const RecipesList = () => {
   const { recipes } = useContext(RecipeContext);
