@@ -11,7 +11,7 @@ interface RecipeImageProps {
 
 const RecipeImage: React.FC<RecipeImageProps> = (props) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const [isDragging, setIsDragging] = useState<boolean>(false);
+  const [isDragging, setIsDragging] = useState(false);
   const [error, setError] = useState<null | { title: string; message: string }>(
     null,
   );

@@ -10,10 +10,10 @@ interface RecipeInfoProps {
 } 
 
 const RecipeInfo: React.FC<RecipeInfoProps> = (props) => {
-  const nextId = useRef<number>((props.initialValues?.length || 0) + 2);
+  const nextId = useRef((props.initialValues?.length || 0) + 2);
 
-  const [items, setItems] = useState<{ id: number; value: string }[]>(() => {
-    const initialItems: string[] = props.initialValues || [];
+  const [items, setItems] = useState(() => {
+    const initialItems = props.initialValues || [];
 
     return [
       ...initialItems.map((value, index) => ({

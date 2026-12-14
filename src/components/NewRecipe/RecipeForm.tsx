@@ -9,18 +9,18 @@ import "./RecipeForm.css";
 const RecipeForm = () => {
   const { addRecipe } = useContext(RecipeContext);
 
-  const [title, setTitle] = useState<string>("");
+  const [title, setTitle] = useState("");
   const [ingredients, setIngredients] = useState<string[]>([]);
   const [instructions, setInstructions] = useState<string[]>([]);
   const [src, setSrc] = useState<string | null>(null);
   const [error, setError] = useState<{ title: string; message: string } | null>(null);
-  const [formKey, setFormKey] = useState<number>(0);
+  const [formKey, setFormKey] = useState(0);
 
   const titleChangeHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
     setTitle(event.target.value);
   };
 
-  const submitHandler = (event: React.FormEvent<HTMLFormElement>) => {
+  const submitHandler = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     if (title.trim() === "") {
