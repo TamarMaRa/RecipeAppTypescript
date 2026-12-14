@@ -7,7 +7,7 @@ import Button from "../UI/Button";
 import Recipe from "../../models/recipe";
 import "./RecipeItem.css";
 
-const RecipeItem = (props: Recipe ) => {
+const RecipeItem: React.FC<Recipe> = (props) => {
   const { deleteRecipe } = useContext(RecipeContext);
 
   const [isEditing, setIsEditing] = useState(false);
