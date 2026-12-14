@@ -16,7 +16,7 @@ export const DUMMY_RECIPES = [
   {
     id: "r2",
     title: "cake",
-    ingredients: [1, 2, 3],
+    ingredients: [1, 2, 3, 4],
     instructions: ["a", "b", "c"],
   },
 ];
