@@ -2,6 +2,7 @@ import { useState, useRef } from "react";
 import ErrorMessage from "../UI/ErrorMessage";
 import Button from "../UI/Button";
 import downloadIcon from "../../assets/upload-icon.jpg";
+import type { Error } from "../../types/types";
 import "./RecipeImage.css";
 
 interface RecipeImageProps {
@@ -12,9 +13,7 @@ interface RecipeImageProps {
 const RecipeImage: React.FC<RecipeImageProps> = (props) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [isDragging, setIsDragging] = useState(false);
-  const [error, setError] = useState<null | { title: string; message: string }>(
-    null,
-  );
+  const [error, setError] = useState<Error | null>(null);
 
   const handleImageChange = (file: File | null) => {
     if (!file) return;

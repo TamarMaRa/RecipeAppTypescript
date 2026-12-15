@@ -6,18 +6,18 @@ import Card from "../UI/Card";
 import Button from "../UI/Button";
 import ConfirmMessage from "../UI/ConfirmMessage";
 import ErrorMessage from "../UI/ErrorMessage";
-import Recipe from "../../models/recipe";
+import type { Recipe, Error } from "../../types/types";
 import "./RecipeEdit.css";
 
 interface RecipeEditProps extends Recipe {
   finishEditing: () => void;
-} 
+}
 
-const RecipeEdit:React.FC<RecipeEditProps> = (props) => {
+const RecipeEdit: React.FC<RecipeEditProps> = (props) => {
   const { editRecipe } = useContext(RecipeContext);
 
   const [confirmEdit, setConfirmEdit] = useState(false);
-  const [error, setError] = useState<{ title: string; message: string } | null>(null);
+  const [error, setError] = useState<Error | null>(null);
 
   const [title, setTitle] = useState(props.title);
   const [ingredients, setIngredients] = useState(props.ingredients);

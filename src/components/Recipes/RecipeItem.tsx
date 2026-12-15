@@ -4,7 +4,7 @@ import RecipeEdit from "./RecipeEdit";
 import Card from "../UI/Card";
 import ConfirmMessage from "../UI/ConfirmMessage";
 import Button from "../UI/Button";
-import Recipe from "../../models/recipe";
+import type { Recipe } from "../../types/types";
 import "./RecipeItem.css";
 
 const RecipeItem: React.FC<Recipe> = (props) => {
@@ -56,7 +56,7 @@ const RecipeItem: React.FC<Recipe> = (props) => {
                 />
               </div>
             )}
-            
+
             <div className="recipe-card-content">
               <div className="recipe-card-content-item">
                 <h4>Ingredients</h4>

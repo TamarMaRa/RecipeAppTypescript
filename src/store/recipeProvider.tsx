@@ -1,6 +1,6 @@
 import React from "react";
 import useRecipes from "../hooks/useRecipes";
-import Recipe from "../models/recipe";
+import Recipe from "../types/types";
 
 type RecipeContextType = {
   recipes: Recipe[];

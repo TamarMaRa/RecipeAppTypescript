@@ -4,6 +4,7 @@ import RecipeImage from "./RecipeImage";
 import RecipeInfo from "./RecipeInfo";
 import Button from "../UI/Button";
 import ErrorMessage from "../UI/ErrorMessage";
+import type { Error } from "../../types/types";
 import "./RecipeForm.css";
 
 const RecipeForm = () => {
@@ -13,7 +14,7 @@ const RecipeForm = () => {
   const [ingredients, setIngredients] = useState<string[]>([]);
   const [instructions, setInstructions] = useState<string[]>([]);
   const [src, setSrc] = useState<string | null>(null);
-  const [error, setError] = useState<{ title: string; message: string } | null>(null);
+  const [error, setError] = useState<Error | null>(null);
   const [formKey, setFormKey] = useState(0);
 
   const titleChangeHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
